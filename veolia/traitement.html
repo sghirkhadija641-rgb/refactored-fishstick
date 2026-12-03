@@ -129,7 +129,10 @@ button:disabled{opacity:.55;cursor:wait}
           <div><label>Quartier</label><div class="fixed ok" id="aQuartier">—</div></div>
           <div><label>Secteur</label><div class="fixed ok" id="aSecteur">—</div></div>
         </div>
-        <div><label>Commune</label><div class="fixed ok" id="aCommune">—</div></div>
+        <div class="row">
+          <div><label>Préfecture</label><div class="fixed ok" id="aPrefecture">—</div></div>
+          <div><label>Commune</label><div class="fixed ok" id="aCommune">—</div></div>
+        </div>
         <a id="aCarte" class="carte" href="#" target="_blank" rel="noopener" hidden>Ouvrir la carte</a>
       </section>
 
@@ -169,7 +172,7 @@ button:disabled{opacity:.55;cursor:wait}
     </form>
   </section>
   <p class="privacy">Le traitement est transmis directement au responsable, avec votre compte Veolia.</p>
-  <p class="privacy">Traitement — Version Veolia 14</p>
+  <p class="privacy">Traitement — Version Veolia 15</p>
 </div>
 
 <script>
@@ -196,7 +199,7 @@ let natureCode='',codeVerifie='',lookupSeq=0;
 const normCode=s=>{let c=String(s||'').toUpperCase().replace(/\s+/g,'');if(c&&!c.startsWith('RU-'))c='RU-'+c.replace(/^RU/,'');return c};
 function setAdresse(a){
   a=a||{};const has=!!(a.adresse||a.quartier||a.secteur||a.commune);
-  [['aAdresse','adresse'],['aQuartier','quartier'],['aSecteur','secteur'],['aCommune','commune']].forEach(([id,k])=>{$(id).textContent=a[k]||'—'});
+  [['aAdresse','adresse'],['aQuartier','quartier'],['aSecteur','secteur'],['aPrefecture','prefecture'],['aCommune','commune']].forEach(([id,k])=>{$(id).textContent=a[k]||'—'});
   $('aCarte').hidden=!a.carte;if(a.carte)$('aCarte').href=a.carte;
   $('adresseCard').hidden=!has;
 }

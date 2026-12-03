@@ -12,7 +12,7 @@
  * (Exécuter en tant que : Moi ; Qui a accès : Anyone within Veolia).
  */
 
-const VERSION = 'Veolia 14';
+const VERSION = 'Veolia 15';
 const CODE_RE = /^RU-[2-9A-Z]{5}$/;
 const SHEET_NAME = 'Réclamations';
 const FOLDER_NAME = 'Photos réclamations Ré-Use';
@@ -21,7 +21,7 @@ const DATE_FMT = 'dd/MM/yyyy HH:mm';
 const TRAITEMENTS_SHEET = 'Traitements';
 const HEADERS = ['N° de réclamation', 'Code de suivi', 'Date de réception', "Date d'envoi", 'Agent', 'Matricule',
   'Nom du réclamant', 'Téléphone', 'E-mail',
-  'Adresse', 'Quartier', 'Secteur', 'Commune', 'Latitude', 'Longitude', 'Précision (m)', 'Carte',
+  'Adresse', 'Quartier', 'Secteur', 'Préfecture', 'Commune', 'Latitude', 'Longitude', 'Précision (m)', 'Source position', 'Carte',
   'Nature', 'Localisation fuite', 'Importance fuite', 'Détail nature', 'Depuis', 'Période', 'CIL', 'Date/heure souhaitée',
   'Observations', 'Aperçu photo', 'Lien photo', 'Etat de la réclamation', 'ID envoi'];
 const TRAITEMENT_HEADERS = ['N° de réclamation', 'Code de suivi', 'Date réception', 'Etat de la réclamation', 'Métier', 'Nature réclamation',
@@ -64,7 +64,7 @@ function envoyer(d) {
     d.agent = [String(d.agent || '').trim(), compte ? '(' + compte + ')' : ''].filter(String).join(' ');
     const reception = parseDateTime(d.reception);
     if (!reception || reception > new Date(Date.now() + 864e5)) return { ok: false, error: 'date de réception manquante ou invalide' };
-    for (const k of ['matricule', 'nom', 'adresse', 'quartier', 'secteur', 'ville', 'nature']) {
+    for (const k of ['matricule', 'nom', 'adresse', 'quartier', 'secteur', 'prefecture', 'ville', 'nature']) {
       if (!d[k] || !String(d[k]).trim()) return { ok: false, error: 'champ manquant (' + k + ')' };
     }
     if (NATURES.indexOf(d.nature) < 0) return { ok: false, error: 'nature inconnue' };
@@ -86,9 +86,10 @@ function envoyer(d) {
       'Code de suivi': code, 'Date de réception': reception, "Date d'envoi": new Date(),
       'Agent': safe(d.agent), 'Matricule': safe(d.matricule),
       'Nom du réclamant': safe(d.nom), 'CIL': safe(d.cil), 'Téléphone': safe(d.tel), 'E-mail': safe(d.email),
-      'Adresse': safe(d.adresse), 'Quartier': safe(d.quartier), 'Secteur': safe(d.secteur), 'Commune': safe(d.ville),
+      'Adresse': safe(d.adresse), 'Quartier': safe(d.quartier), 'Secteur': safe(d.secteur), 'Préfecture': safe(d.prefecture), 'Commune': safe(d.ville),
       'Latitude': hasPos ? Number(d.lat) : '', 'Longitude': hasPos ? Number(d.lng) : '',
-      'Précision (m)': hasPos && isFinite(d.precision) ? Number(d.precision) : '',
+      'Précision (m)': hasPos && d.precision !== '' && isFinite(d.precision) ? Number(d.precision) : '',
+      'Source position': hasPos ? safe(d.sourcePos || 'GPS') : '',
       'Nature': d.nature, 'Localisation fuite': safe(d.localisation), 'Importance fuite': safe(d.importance),
       'Détail nature': safe(d.detail), 'Depuis': safe(d.depuis), 'Période': safe(d.periode),
       'Date/heure souhaitée': safe(d.souhaite), 'Observations': safe(d.obs),
@@ -196,7 +197,7 @@ function natureDuCode(code) {
     const carteRt = c['Carte'] ? sh.getRange(row, c['Carte']).getRichTextValue() : null;
     return {
       ok: true, nature: g('Nature'),
-      adresse: { adresse: g('Adresse'), quartier: g('Quartier'), secteur: g('Secteur'), commune: g('Commune'),
+      adresse: { adresse: g('Adresse'), quartier: g('Quartier'), secteur: g('Secteur'), prefecture: g('Préfecture'), commune: g('Commune'),
                  carte: carteRt && carteRt.getLinkUrl() ? carteRt.getLinkUrl() : '' }
     };
   } catch (err) {
