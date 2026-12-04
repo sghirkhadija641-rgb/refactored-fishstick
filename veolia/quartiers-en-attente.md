@@ -1,0 +1,6 @@
+# Quartiers reçus, à intégrer au formulaire lors de la prochaine mise à jour
+
+## Yacoub El Mansour (préfecture RABAT)
+Al Amal, Al Fath, Amal 0, Amal 14, Amal 2, Amal 3, Amal 4, Assabah, Bouhlal, Bouitat, Chbanate,
+Douar Al Kora, Douar Garaa, Douar Rja Fellah, El Barid, El Menzeh, Habous, Hay El Kheir, Kamra,
+Kouass, Massira, Nouail, Sahrij, Secteur J3, Secteur J5
