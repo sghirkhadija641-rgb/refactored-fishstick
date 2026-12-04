@@ -106,7 +106,7 @@ button:disabled{opacity:.55;cursor:wait}
         <div class="card-t">Réclamation</div>
         <label for="code">Code de suivi <span class="req">*</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. RU-K7P4Q (donné à la saisie)"></label>
         <p class="det" id="codeNote">La nature de la réclamation s'affichera dès que le code est saisi.</p>
-        <label for="dateReception">Date réception<input id="dateReception" type="date"></label>
+        <div><label>Date réception</label><div class="fixed" id="receptionVal">—</div></div>
         <label for="etat">Etat de la réclamation <span class="req">*</span>
           <select id="etat">
             <option value=""></option>
@@ -180,7 +180,7 @@ button:disabled{opacity:.55;cursor:wait}
     </form>
   </section>
   <p class="privacy">Le traitement est transmis directement au responsable, avec votre compte Veolia.</p>
-  <p class="privacy">Traitement — Version Veolia 19</p>
+  <p class="privacy">Traitement — Version Veolia 20</p>
 </div>
 
 <script>
@@ -211,8 +211,9 @@ function setAdresse(a){
   $('aCarte').hidden=!a.carte;if(a.carte)$('aCarte').href=a.carte;
   $('adresseCard').hidden=!has;
 }
+function setReception(d){$('receptionVal').textContent=d||'—';$('receptionVal').className='fixed'+(d?' ok':'')}
 function setNature(nature,note,kind){
-  if(!nature)setAdresse(null);
+  if(!nature){setAdresse(null);setReception('')}
   natureCode=nature;$('natureVal').textContent=nature||'—';$('natureVal').className='fixed'+(nature?' ok':'');
   $('codeNote').textContent=note||"La nature de la réclamation s'affichera dès que le code est saisi.";$('codeNote').style.color=kind==='err'?'var(--bad)':'';
 }
@@ -222,7 +223,7 @@ function verifierCode(){
   const seq=++lookupSeq;setNature('','Recherche de la réclamation…');
   google.script.run
     .withSuccessHandler(r=>{if(seq!==lookupSeq)return;
-      if(r&&r.ok){codeVerifie=c;setNature(r.nature,'Réclamation trouvée.');setAdresse(r.adresse)}
+      if(r&&r.ok){codeVerifie=c;setNature(r.nature,'Réclamation trouvée.');setAdresse(r.adresse);setReception(r.reception)}
       else setNature('',(r&&r.error)||'Code de suivi inconnu.','err')})
     .withFailureHandler(()=>{if(seq===lookupSeq)setNature('','Vérification impossible : vérifiez le réseau.','err')})
     .natureDuCode(c);
@@ -252,7 +253,7 @@ $('form').addEventListener('submit',async e=>{
   let code=v('code').toUpperCase().replace(/\s+/g,'');if(code&&!code.startsWith('RU-'))code='RU-'+code.replace(/^RU/,'');
   if(!/^RU-[2-9A-Z]{5}$/.test(code))return msg('Le code de suivi doit ressembler à RU-K7P4Q.','err');
   if(code!==codeVerifie||!natureCode)return msg('Code de suivi inconnu : vérifiez le code donné lors de la saisie.','err');
-  const payload={code,agent:v('agent'),matricule:v('matricule'),dateReception:v('dateReception'),
+  const payload={code,agent:v('agent'),matricule:v('matricule'),
     etat:v('etat'),debut,fin,nature:natureCode,typeClient:v('typeClient'),nomClient:v('nomClient'),cil:v('cil'),
     telPortable:v('telPortable'),telFixe:v('telFixe'),rappels:v('rappels'),photos};
   const b=$('btnSave');b.disabled=true;msg('Envoi en cours…','info');
