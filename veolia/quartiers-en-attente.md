@@ -11,3 +11,12 @@ Akrach, Bouregreg, El Farah, Inbiaat, Mabella, Nahda, Rachad, Souissi, Takaddoum
 
 ## Bab M'rissa (préfecture SALE)
 Bab Mrissa, Hay Chemaou, Salé Medina, Sidi Moussa
+
+## Bettana (préfecture SALE)
+Bettana, Hay Al Inbiat, Hay Essalam, Tabriquet
+
+## Laayayda (préfecture SALE)
+Al Quods, Amal, Aviation, Badre, Ennahda, Fath, Majd, Mouhite, Nahda, Wiame
+
+## Tabriquet (préfecture SALE)
+Bled Bem Daoud, Cheikh Lamfedel, Dar Hamra, Hay Karima, Hay Rahma, Inbiaat, Tabriquet
