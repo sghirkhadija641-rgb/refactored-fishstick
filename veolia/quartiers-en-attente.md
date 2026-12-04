@@ -8,3 +8,6 @@ Kouass, Massira, Nouail, Sahrij, Secteur J3, Secteur J5
 ## Youssoufia (préfecture RABAT)
 Akrach, Bouregreg, El Farah, Inbiaat, Mabella, Nahda, Rachad, Souissi, Takaddoum, Youssoufia
 (SIGID affiche aussi « NAHDA » en double de « Nahda » : une seule entrée gardée)
+
+## Bab M'rissa (préfecture SALE)
+Bab Mrissa, Hay Chemaou, Salé Medina, Sidi Moussa
