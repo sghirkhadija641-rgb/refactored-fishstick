@@ -20,3 +20,12 @@ Al Quods, Amal, Aviation, Badre, Ennahda, Fath, Majd, Mouhite, Nahda, Wiame
 
 ## Tabriquet (préfecture SALE)
 Bled Bem Daoud, Cheikh Lamfedel, Dar Hamra, Hay Karima, Hay Rahma, Inbiaat, Tabriquet
+
+## Bouknadel (préfecture SALA JADIDA)
+Chems, Elhancha, Labrahma, Oulad Layachi, Oulad Sbeta, Ouled El ayachi Chatt Labhar, Sidi Brahim Boulaajoul,
+Zerdal, Zerdal Chatt, Zerdal Douslim
+
+## Hsaine (préfecture SALA JADIDA)
+Al Arjat, Amal, Baraka, Farah, Kifah, Maamoura, Moulay Ismai, Nahda, Nasr, Ouled Hlal, Ouled Hlal I, Rachad,
+Safae, Ville, Wahda
+(à confirmer : « Moulay Ismai » tel qu'affiché, et éventuels quartiers au-dessus de « Ouled Hlal I » dans la liste)
