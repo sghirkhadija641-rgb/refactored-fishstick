@@ -12,7 +12,7 @@
  * (Exécuter en tant que : Moi ; Qui a accès : Anyone within Veolia).
  */
 
-const VERSION = 'Veolia 18';
+const VERSION = 'Veolia 19';
 const CODE_RE = /^RU-[2-9A-Z]{5}$/;
 const SHEET_NAME = 'Réclamations';
 const FOLDER_NAME = 'Photos réclamations Ré-Use';
@@ -24,11 +24,12 @@ const HEADERS = ['N° de réclamation', 'Code de suivi', 'Date de réception', "
   'Adresse', 'Quartier', 'Secteur', 'Préfecture', 'Commune', 'Latitude', 'Longitude', 'Précision (m)', 'Source position', 'Carte',
   'Nature', 'Localisation fuite', 'Importance fuite', 'Détail nature', 'Depuis', 'Période', 'CIL', 'Date/heure souhaitée',
   'Observations', 'Aperçu photo', 'Lien photo', 'Etat de la réclamation', 'ID envoi'];
-const TRAITEMENT_HEADERS = ['N° de réclamation', 'Code de suivi', 'Date réception', 'Etat de la réclamation', 'Métier', 'Nature réclamation',
+const TRAITEMENT_HEADERS = ['N° de réclamation', 'Code de suivi', 'Date réception', 'Etat de la réclamation',
+  'Début intervention', 'Fin intervention', 'Métier', 'Nature réclamation',
   'Type client', 'Nom du client', 'CIL', 'Téléphone portable 1', 'Téléphone fixe', 'Nombre de rappels',
   'Nombre de photos', 'Photos', 'Agent', 'Matricule', 'Compte Veolia', "Date d'envoi"];
 const TEXT_COLS = ['N° de réclamation', 'Code de suivi', 'Matricule', 'CIL', 'Téléphone', 'E-mail', 'Téléphone portable 1', 'Téléphone fixe'];
-const DATE_COLS = ['Date de réception', "Date d'envoi", 'Date réception'];
+const DATE_COLS = ['Date de réception', "Date d'envoi", 'Date réception', 'Début intervention', 'Fin intervention'];
 const HIDDEN_COLS = ['ID envoi'];
 
 const NATURES = ['Réfection', "Fuite d'eau", "Qualité d'eau", 'Problème de Pression', 'Demande Coupure',
@@ -155,6 +156,7 @@ function enregistrerTraitement(t) {
     const photos = (Array.isArray(t.photos) ? t.photos : []).slice(0, 5).map(jpeg).filter(b => b && b.length < 8 * 1024 * 1024);
     const values = {
       'Code de suivi': code, 'Date réception': parseDateTime(t.dateReception) || '', 'Etat de la réclamation': t.etat,
+      'Début intervention': parseDateTime(t.debut) || '', 'Fin intervention': parseDateTime(t.fin) || '',
       'Métier': 'Ré-Use', 'Nature réclamation': nature,
       'Type client': TYPES_CLIENT.indexOf(t.typeClient) >= 0 ? t.typeClient : '',
       'Nom du client': safe(t.nomClient), 'CIL': safe(t.cil), 'Téléphone portable 1': safe(t.telPortable), 'Téléphone fixe': safe(t.telFixe),
