@@ -290,7 +290,7 @@ button:disabled{opacity:.55;cursor:wait}
     </form>
   </section>
   <p class="privacy">Les réclamations envoyées ne sont pas visibles sur ce formulaire : elles sont transmises directement au responsable, avec votre compte Veolia.</p>
-  <p class="privacy">Version Veolia 16</p>
+  <p class="privacy">Version Veolia 17</p>
 </div>
 
 <script>
@@ -356,7 +356,11 @@ function majCommunes(){
   s.add(new Option('',''));(COMMUNES[p]||[]).forEach(c=>s.add(new Option(c,c)));s.disabled=false;
 }
 /* Quartiers connus par commune (liste SIGID) ; ailleurs, saisie libre */
-const QUARTIERS={'Agdal Riad':['Agdal','Guich','Riad','Souissi']};
+const QUARTIERS={
+  'Agdal Riad':['Agdal','Guich','Riad','Souissi'],
+  'Hassan':['Akkari','Centre Ville','Diour Jamaa','Hassan','Marassa','Medina','Melhah','Ocean','Oudayas','Qbibat','Résidence'],
+  'Touarga':['Touarga']
+};
 function majQuartiers(){
   const l=QUARTIERS[$('ville').value],s=$('quartierSel'),i=$('quartier');s.replaceChildren();
   if(l){s.add(new Option('',''));l.forEach(q=>s.add(new Option(q,q)));s.hidden=false;i.hidden=true;i.value=''}
